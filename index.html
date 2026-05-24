@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shahram Ababaei – IT Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-dark: #9B0B22;
+    --red-light: #E8304A;
+    --white: #FFFFFF;
+    --off-white: #F8F6F4;
+    --cream: #F2EDE8;
+    --charcoal: #1A1A1A;
+    --mid-gray: #6B6B6B;
+    --light-gray: #E5E0DC;
+    --accent-line: #C8102E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5vw;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid var(--light-gray);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-cta {
+    background: var(--red);
+    color: var(--white) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    transition: background 0.25s !important;
+  }
+  .nav-cta:hover { background: var(--red-dark) !important; color: var(--white) !important; }
+
+  /* ── PAGE WRAPPER ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ══════════════════════
+     PAGE 1 — HERO / ABOUT
+  ══════════════════════ */
+  #page1 { padding-top: 80px; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  .hero-left {
+    background: var(--charcoal);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8vw 5vw 8vw 8vw;
+    position: relative;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    top: 0; right: -60px; bottom: 0;
+    width: 120px;
+    background: var(--charcoal);
+    clip-path: polygon(0 0, 0% 100%, 100% 100%);
+    z-index: 2;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red-light);
+    border: 1px solid var(--red-light);
+    padding: 0.35rem 0.85rem;
+    border-radius: 1px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-name .accent { color: var(--red); display: block; }
+  .hero-title {
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-divider {
+    width: 60px; height: 3px;
+    background: var(--red);
+    margin: 2rem 0;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .stat-num span { color: var(--red); }
+  .stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.45);
+    margin-top: 0.15rem;
+  }
+  .hero-right {
+    background: var(--off-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 5vw;
+    position: relative;
+  }
+  .hero-card {
+    background: var(--white);
+    border-radius: 4px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    max-width: 400px;
+    animation: fadeIn 1s 0.5s ease both;
+    border-left: 4px solid var(--red);
+  }
+  .hero-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+    color: var(--charcoal);
+  }
+  .hero-card p {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: var(--mid-gray);
+  }
+  .hero-card .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    border-radius: 2px;
+    background: var(--cream);
+    color: var(--charcoal);
+  }
+  .tag.red { background: var(--red); color: var(--white); }
+
+  /* ABOUT STRIP */
+  .about-strip {
+    background: var(--red);
+    padding: 2.5rem 8vw;
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+  }
+  .about-strip-text {
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.7;
+    flex: 1;
+  }
+  .about-strip-text strong { font-weight: 600; }
+  .edu-block { flex: 0 0 auto; text-align: right; }
+  .edu-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.4rem;
+  }
+  .edu-deg {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--white);
+    line-height: 1.5;
+  }
+
+  /* SKILLS */
+  .skills-section {
+    padding: 6rem 8vw;
+    background: var(--white);
+  }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.6rem;
+  }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--charcoal);
+    margin-bottom: 3rem;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .skill-card {
+    border: 1.5px solid var(--light-gray);
+    border-radius: 3px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .skill-card:hover { border-color: transparent; transform: translateY(-4px); box-shadow: 0 12px 40px rgba(200,16,46,0.1); }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .skill-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--charcoal);
+  }
+  .skill-card p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--mid-gray);
+  }
+
+  /* CCIE callout */
+  .ccie-banner {
+    background: var(--charcoal);
+    margin: 0 8vw;
+    border-radius: 4px;
+    padding: 2.5rem 3rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 6rem;
+  }
+  .ccie-icon {
+    font-size: 3rem;
+    flex: 0 0 auto;
+  }
+  .ccie-text h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .ccie-text p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+  .ccie-badge {
+    margin-left: auto;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* ══════════════════════
+     PAGE 2 — EXPERIENCE
+  ══════════════════════ */
+  #page2 { padding-top: 80px; }
+
+  .exp-hero {
+    background: var(--off-white);
+    padding: 5rem 8vw 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    border-bottom: 1.5px solid var(--light-gray);
+  }
+  .exp-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--charcoal);
+  }
+  .exp-hero h1 em {
+    font-style: normal;
+    color: var(--red);
+    display: block;
+  }
+  .exp-hero p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--mid-gray);
+  }
+
+  /* TIMELINE */
+  .timeline-section {
+    padding: 5rem 8vw;
+  }
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--red) 0%, var(--light-gray) 100%);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideIn 0.6s forwards;
+  }
+  .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+  .timeline-item:nth-child(2) { animation-delay: 0.25s; }
+  .timeline-item:nth-child(3) { animation-delay: 0.4s; }
+  .timeline-item:nth-child(4) { animation-delay: 0.55s; }
+  .timeline-item:nth-child(5) { animation-delay: 0.7s; }
+  .timeline-item:nth-child(6) { animation-delay: 0.85s; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2.87rem;
+    top: 0.5rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--red);
+    box-shadow: 0 0 0 4px rgba(200,16,46,0.12);
+    transition: background 0.3s;
+  }
+  .timeline-item:hover .timeline-dot { background: var(--red); }
+
+  .timeline-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 0.9rem;
+  }
+  .timeline-meta { flex: 1; }
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.3;
+  }
+  .timeline-company {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--red);
+    margin-top: 0.2rem;
+  }
+  .timeline-period {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    background: var(--cream);
+    padding: 0.4rem 0.9rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .timeline-body {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--mid-gray);
+    border-left: 3px solid var(--cream);
+    padding-left: 1.2rem;
+    margin-top: 0.5rem;
+  }
+  .timeline-body ul {
+    list-style: none;
+    padding: 0;
+  }
+  .timeline-body li {
+    padding: 0.25rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .timeline-body li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-size: 0.8rem;
+  }
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+  }
+  .timeline-tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 1px;
+    border: 1px solid var(--light-gray);
+    color: var(--mid-gray);
+  }
+
+  /* EDUCATION */
+  .education-section {
+    background: var(--off-white);
+    padding: 5rem 8vw;
+    border-top: 1.5px solid var(--light-gray);
+  }
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .edu-card {
+    background: var(--white);
+    border-radius: 3px;
+    padding: 2rem;
+    border-top: 4px solid var(--red);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .edu-card .degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 0.4rem;
+  }
+  .edu-card .institution {
+    font-size: 0.88rem;
+    color: var(--red);
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+  .edu-card .field {
+    font-size: 0.83rem;
+    color: var(--mid-gray);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal);
+    padding: 3rem 8vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer .ft-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+  }
+  footer .ft-name span { color: var(--red); }
+  footer p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.35);
+  }
+  footer .ft-link {
+    font-size: 0.82rem;
+    color: var(--red-light);
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  footer .ft-link:hover { border-bottom-color: var(--red-light); }
+
+  /* KEYFRAMES */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left::after { display: none; }
+    .hero-right { padding: 3rem 5vw; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .exp-hero { grid-template-columns: 1fr; gap: 1.5rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .about-strip { flex-direction: column; gap: 1.5rem; }
+    .edu-block { text-align: left; }
+    .ccie-banner { flex-wrap: wrap; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">S<span>.</span>Ababaei</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage(1)">About</a></li>
+    <li><a href="#" onclick="showPage(1)">Skills</a></li>
+    <li><a href="#" onclick="showPage(2)">Experience</a></li>
+    <li><a href="#" onclick="showPage(2)">Education</a></li>
+    <li><a href="https://linkedin.com/in/Shahram-Ababaei/" target="_blank" class="nav-cta">LinkedIn ↗</a></li>
+  </ul>
+</nav>
+
+<!-- ════════════════════ PAGE 1 ════════════════════ -->
+<div id="page1" class="page active">
+
+  <section class="hero">
+    <div class="hero-left">
+      <span class="hero-badge">IT Professional · Canada</span>
+      <h1 class="hero-name">
+        Shahram
+        <span class="accent">Ababaei</span>
+      </h1>
+      <p class="hero-title">
+        Manager, Information Technology<br>
+        15+ years driving enterprise IT strategy, network infrastructure,<br>
+        ERP solutions, and operational excellence.
+      </p>
+      <div class="hero-divider"></div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">15<span>+</span></div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div>
+          <div class="stat-num">6<span>+</span></div>
+          <div class="stat-label">Companies</div>
+        </div>
+        <div>
+          <div class="stat-num">8<span>+</span></div>
+          <div class="stat-label">Industries</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <h3>Professional Profile</h3>
+        <p>
+          Seasoned IT leader with extensive expertise in network administration, IT system management, 
+          and enterprise resource planning. Proven ability to develop and implement IT strategies 
+          that enhance operational efficiency and security across manufacturing, food production, 
+          and industrial machinery sectors.
+        </p>
+        <div class="tag-row">
+          <span class="tag red">MS Dynamics 365</span>
+          <span class="tag">Network Admin</span>
+          <span class="tag">IT Management</span>
+          <span class="tag">ERP Solutions</span>
+          <span class="tag">Security</span>
+          <span class="tag">Business Central</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="about-strip">
+    <p class="about-strip-text">
+      Based in <strong>Canada</strong>, Shahram brings a rare blend of deep technical expertise and strategic leadership — 
+      from hands-on network infrastructure design to enterprise ERP implementation across 
+      national IT organizations and international private-sector companies.
+    </p>
+    <div class="edu-block">
+      <div class="edu-label">Highest Education</div>
+      <div class="edu-deg">
+        MSc · Amirkabir University of Technology<br>
+        <span style="opacity:0.6;font-size:0.85rem;">Tehran Polytechnic</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="skills-section">
+    <div class="section-label">Core Competencies</div>
+    <h2 class="section-heading">Areas of Expertise</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <h4>Network Administration</h4>
+        <p>Design, deployment, and management of enterprise network infrastructure including LAN/WAN, VPN, firewalls, and routing protocols. Topology creation and unexpected bug resolution.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔒</div>
+        <h4>Security & Compliance</h4>
+        <p>Implementation of robust security protocols, network security analysis, and protection of critical IT assets. Managed hosting security and threat mitigation across regulated industries.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📦</div>
+        <h4>ERP Systems — MS Dynamics</h4>
+        <p>Expert-level development and administration of Microsoft Dynamics 365 Business Central and NAV. End-to-end ERP solutions tailored to manufacturing, food production, and warehouse operations.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <h4>IT Strategy & Management</h4>
+        <p>Senior-level IT leadership delivering organizational strategies that align technology investment with business objectives, optimizing operational efficiency and reducing cost-per-unit.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <h4>System Performance & Optimization</h4>
+        <p>Ensuring robust system uptime and performance through proactive monitoring, capacity planning, and systematic optimization of IT infrastructure and ERP environments.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤝</div>
+        <h4>Stakeholder & Team Leadership</h4>
+        <p>Experienced in cross-functional collaboration, IT team leadership, vendor management, and communicating complex technical solutions to executive stakeholders.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ccie-banner">
+    <div class="ccie-icon">🏆</div>
+    <div class="ccie-text">
+      <h4>Networking Expertise & Industry Advocacy</h4>
+      <p>Active advocate for network engineering excellence, sharing knowledge on CCIE certification paths, configuration best practices, and career development in enterprise networking.</p>
+    </div>
+    <span class="ccie-badge">15+ Yrs · National Scale</span>
+  </div>
+
+  <footer>
+    <div>
+      <div class="ft-name">Shahram <span>Ababaei</span></div>
+      <p style="margin-top:0.3rem;">IT Manager · Canada · 500+ LinkedIn Connections</p>
+    </div>
+    <button onclick="showPage(2)" style="background:var(--red);color:white;border:none;padding:0.75rem 1.8rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;letter-spacing:0.05em;cursor:pointer;border-radius:2px;">
+      View Experience →
+    </button>
+    <a class="ft-link" href="https://linkedin.com/in/Shahram-Ababaei/" target="_blank">LinkedIn Profile ↗</a>
+  </footer>
+</div>
+
+<!-- ════════════════════ PAGE 2 ════════════════════ -->
+<div id="page2" class="page">
+
+  <section class="exp-hero">
+    <div>
+      <p class="section-label" style="margin-bottom:0.8rem;">Career Journey</p>
+      <h1>Work <em>Experience</em></h1>
+    </div>
+    <p>
+      A progressive career spanning national-scale telecommunications in Iran through 
+      to senior IT management at Canadian industrial innovators — consistently delivering 
+      infrastructure reliability, ERP transformation, and security excellence.
+    </p>
+  </section>
+
+  <section class="timeline-section">
+    <div class="section-label">Employment History</div>
+    <h2 class="section-heading" style="margin-bottom:3.5rem;">Professional Timeline</h2>
+
+    <div class="timeline">
+
+      <!-- 1 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-meta">
+            <div class="timeline-role">Manager, Information Technology</div>
+            <div class="timeline-company">Ideal Warehouse Innovations, Inc. — Woodbridge, Ontario</div>
+          </div>
+          <span class="timeline-period">2023 – Present</span>
+        </div>
+        <div class="timeline-body">
+          <ul>
+            <li>Lead all IT operations for a Canadian industrial safety products manufacturer (51–200 employees)</li>
+            <li>Oversee enterprise network infrastructure, security protocols, and system performance</li>
+            <li>Manage Microsoft Dynamics 365 Business Central ERP environment</li>
+            <li>Develop and execute IT strategies aligned with warehouse and supply chain operations</li>
+          </ul>
+          <div class="timeline-tags">
+            <span class="timeline-tag">IT Management</span>
+            <span class="timeline-tag">MS Dynamics 365</span>
+            <span class="timeline-tag">Network Infrastructure</span>
+            <span class="timeline-tag">Security</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-meta">
+            <div class="timeline-role">Network IT Administrator & MS Dynamics Specialist</div>
+            <div class="timeline-company">Ideal Warehouse Innovations, Inc.</div>
+          </div>
+          <span class="timeline-period">2023 – 2024</span>
+        </div>
+        <div class="timeline-body">
+          <ul>
+            <li>Administered network infrastructure and managed MS Dynamics NAV/Business Central platform</li>
+            <li>Provided technical leadership bridging network administration and ERP development</li>
+            <li>Transitioned into full IT management role based on performance</li>
+          </ul>
+          <div class="timeline-tags">
+            <span class="timeline-tag">Network Admin</span>
+            <span class="timeline-tag">Dynamics NAV</span>
+            <span class="timeline-tag">ERP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-meta">
+            <div class="timeline-role">MS Business Central Dynamics NAV Developer & IT Technical Analyst</div>
+            <div class="timeline-company">FoodCloudPlus</div>
+          </div>
+          <span class="timeline-period">2019 – 2023</span>
+        </div>
+        <div class="timeline-body">
+          <ul>
+            <li>Developed and customised ERP solutions in Microsoft Dynamics NAV and Business Central tailored to food industry workflows</li>
+            <li>Conducted IT technical analysis to identify system improvements and integration opportunities</li>
+            <li>Supported operational continuity across cloud and on-premise environments</li>
+          </ul>
+          <div class="timeline-tags">
+            <span class="timeline-tag">Business Central</span>
+            <span class="timeline-tag">NAV Development</span>
+            <span class="timeline-tag">Food Industry</span>
+            <span class="timeline-tag">IT Analysis</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-meta">
+            <div class="timeline-role">Network Administrator & Security Specialist</div>
+            <div class="timeline-company">Ozery Bakery</div>
+          </div>
+          <span class="timeline-period">2018 – 2019</span>
+        </div>
+        <div class="timeline-body">
+          <ul>
+            <li>Managed and secured the full network infrastructure for a food manufacturing environment</li>
+            <li>Implemented and maintained security protocols protecting production and corporate systems</li>
+            <li>Ensured high availability of critical network services</li>
+          </ul>
+          <div class="timeline-tags">
+            <span class="timeline-tag">Network Security</span>
+            <span class="timeline-tag">Infrastructure</span>
+            <span class="timeline-tag">Manufacturing IT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-meta">
+            <div class="timeline-role">Network & Security Analyst</div>
+            <div class="timeline-company">NetLayers</div>
+          </div>
+          <span class="timeline-period">2016 – 2018</span>
+        </div>
+        <div class="timeline-body">
+          <ul>
+            <li>Contributed to managed hosting solutions with a focus on network security analysis</li>
+            <li>Analysed vulnerabilities and implemented countermeasures for client environments</li>
+            <li>Designed and documented secure network topologies</li>
+          </ul>
+          <div class="timeline-tags">
+            <span class="timeline-tag">Managed Hosting</span>
+            <span class="timeline-tag">Security Analysis</span>
+            <span class="timeline-tag">Network Design</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-meta">
+            <div class="timeline-role">Network & IT Project Specialist</div>
+            <div class="timeline-company">Information Technology Organization of Iran &amp; Telecommunication Company of Iran</div>
+          </div>
+          <span class="timeline-period">Prior to 2016</span>
+        </div>
+        <div class="timeline-body">
+          <ul>
+            <li>15+ years of experience at national-scale IT organisations shaping wide-area network strategy</li>
+            <li>8+ years in manufacturing and industrial environments, managing large IT project portfolios</li>
+            <li>Delivered technology solutions impacting millions of users across Iran's national infrastructure</li>
+          </ul>
+          <div class="timeline-tags">
+            <span class="timeline-tag">National IT</span>
+            <span class="timeline-tag">Telecom</span>
+            <span class="timeline-tag">Project Management</span>
+            <span class="timeline-tag">WAN</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="education-section">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-heading">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="degree">Master of Science (MSc)</div>
+        <div class="institution">Amirkabir University of Technology – Tehran Polytechnic</div>
+        <div class="field">Technology & Engineering — one of Iran's top-ranked universities</div>
+      </div>
+      <div class="edu-card">
+        <div class="degree">Bachelor of Science (BSc)</div>
+        <div class="institution">Faculty of Arts and Architecture, Islamic Azad University (Central Tehran Branch)</div>
+        <div class="field">Foundation in technology and systems thinking</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="ft-name">Shahram <span>Ababaei</span></div>
+      <p style="margin-top:0.3rem;">Manager, Information Technology · Woodbridge, Ontario, Canada</p>
+    </div>
+    <button onclick="showPage(1)" style="background:transparent;color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.2);padding:0.75rem 1.8rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:500;cursor:pointer;border-radius:2px;">
+      ← Back to About
+    </button>
+    <a class="ft-link" href="https://linkedin.com/in/Shahram-Ababaei/" target="_blank">LinkedIn Profile ↗</a>
+  </footer>
+
+</div>
+
+<script>
+  function showPage(num) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + num).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
